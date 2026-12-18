@@ -60,6 +60,12 @@ Decizii luate:
   - Jocurile rulează doar în browser (`GamePage` + `ClientOnly`); sub ele stă textul static din `src/data/gameGuides.js`.
   - Pagină nouă: adaug-o în `PAGES` din `seoRoutes.js` și ca rută în `App.jsx` (sub `/` și `/hu`).
 - Jocurile pentru copii au conținut static în `src/data/*.js` (câte ~100 de itemi, cu traduceri HU).
+- „Cuvântul misterios” (`/copii/cuvantul-misterios`, gratuit): 2.000 de substantive (copii, clasa a VIII-a,
+  clasa a X-a, adulți × 500) în `src/data/cuvantulMisterios.js`, încărcat doar prin import dinamic (nu intră în
+  pachetul principal). Logica și verificarea răspunsurilor: `src/lib/mysteryWord.js`; textele RO/HU și replicile
+  profesoarei: `src/components/mystery/messages.js`; avatarul: `public/cuvantul-misterios/beatrice.webp`.
+  Listele cu răspunsuri: `/copii/cuvantul-misterios/lista/<categorie>`, pre-randate cu cuvintele trimise prin
+  `wordList` în datele inițiale ale paginii. După orice modificare a cuvintelor: `node scripts/verifica-cuvinte.mjs`.
 
 ## Comenzi
 

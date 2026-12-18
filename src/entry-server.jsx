@@ -12,6 +12,7 @@ import { supabase } from './lib/supabaseClient';
 export { resolveSeo, publicPages, localizePath, SITE_URL } from './lib/seoRoutes';
 export { renderHeadHtml } from './lib/head';
 export { lessonTopics } from './data/lessonTopics';
+export { WORDS as mysteryWords } from './data/cuvantulMisterios';
 
 /** HTML-ul din #root pentru `url`, cu datele date (aceleași care ajung în window.__INITIAL_DATA__). */
 export function render(url, data) {

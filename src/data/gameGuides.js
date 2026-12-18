@@ -9,12 +9,23 @@ import { TRUE_FALSE_TRIVIA } from './trueFalseTrivia';
 import { ARTICLE_NOUNS } from './articleNouns';
 import { SENTENCE_BUILDER_PUZZLES } from './sentenceBuilderPuzzles';
 import { SPEAKING_WORDS } from './speakingWords';
+import { CATEGORIES as MYSTERY_CATEGORIES, GENDER_LABEL, listPath as mysteryListPath } from '../lib/mysteryWord';
 
 /** Câte `perLevel` elemente din fiecare nivel, în ordinea din fișier. */
 function sampleByLevel(items, perLevel) {
     const levels = ['easy', 'medium', 'hard'];
     return levels.flatMap((level) => items.filter((item) => item.difficulty === level).slice(0, perLevel));
 }
+
+// Exemple din „Cuvântul misterios” (scrise aici, ca lista de 2.000 de cuvinte să nu intre în pachetul principal).
+const MYSTERY_EXAMPLES = [
+    { one: 'o carte', two: 'două cărți', g: 'f', art: 'cartea – cărțile', hu: 'könyv' },
+    { one: 'un copil', two: 'doi copii', g: 'm', art: 'copilul – copiii', hu: 'gyerek' },
+    { one: 'un tren', two: 'două trenuri', g: 'n', art: 'trenul – trenurile', hu: 'vonat' },
+    { one: 'o stea', two: 'două stele', g: 'f', art: 'steaua – stelele', hu: 'csillag' },
+    { one: 'un ou', two: 'două ouă', g: 'n', art: 'oul – ouăle', hu: 'tojás' },
+    { one: 'un câine', two: 'doi câini', g: 'm', art: 'câinele – câinii', hu: 'kutya' },
+];
 
 const capitalize = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
 
@@ -217,6 +228,52 @@ export const gameGuides = {
             SPEAKING_WORDS.slice(0, 12).map((item) => ({
                 main: `${item.emoji} ${capitalize(item.hu)} → ${item.answer}`,
                 detail: null,
+            })),
+    },
+    'cuvantul-misterios': {
+        RO: {
+            title: 'Cuvântul misterios',
+            subtitle: '2.000 de substantive: număr și gen, traducere, articol hotărât.',
+            aboutTitle: 'Despre joc',
+            about: [
+                'Cuvântul misterios este jocul cu care Beatrice își ajută elevii vorbitori de maghiară să stăpânească substantivul românesc: cum se numără (un/o, doi/două), ce gen are, cum se traduce și cum arată cu articol hotărât. Maghiara nu are genuri gramaticale și pune articolul înaintea cuvântului, așa că tocmai aceste forme sunt cel mai greu de reținut.',
+                'Cele 2.000 de substantive sunt împărțite în patru categorii a câte 500: copii, clasa a VIII-a, clasa a X-a și adulți. Jocul este gratuit, merge pe telefon, tabletă și calculator, iar profesorii pot trimite elevilor un link cu runda deja aleasă.',
+            ],
+            howTitle: 'Cum se joacă',
+            how: [
+                'Alegi categoria, nivelul (număr și gen, traducere sau articol hotărât) și câte cuvinte are runda: 10, 20, 50, 100, 250 sau 500.',
+                'Răspunzi în scris, cu verificare automată, sau oral, iar apoi evaluezi răspunsul: corect, parțial corect sau greșit.',
+                'Profesoara virtuală te felicită sau te încurajează la fiecare cuvânt; la final primești stele, puncte de experiență și lista greșelilor, pe care le poți exersa din nou.',
+            ],
+            examplesTitle: 'Exemple din joc',
+            linksTitle: 'Listele complete, cu toate răspunsurile',
+        },
+        HU: {
+            title: 'A rejtélyes szó',
+            subtitle: '2000 román főnév: szám és nem, fordítás, határozott névelő.',
+            aboutTitle: 'A játékról',
+            about: [
+                'A rejtélyes szó az a játék, amellyel Beatrice a magyar anyanyelvű diákjait segíti a román főnév elsajátításában: hogyan számoljuk (un/o, doi/două), milyen nemű, hogyan fordítjuk, és hogyan néz ki határozott névelővel. A magyarban nincs nyelvtani nem, és a névelő a szó előtt áll, ezért éppen ezeket az alakokat a legnehezebb megjegyezni.',
+                'A 2000 főnév négy, egyenként 500 szavas kategóriába tartozik: gyerekek, VIII. osztály, X. osztály és felnőttek. A játék ingyenes, telefonon, táblagépen és számítógépen is működik, a tanárok pedig olyan linket küldhetnek a diákoknak, amelyben a kör már be van állítva.',
+            ],
+            howTitle: 'Hogyan kell játszani',
+            how: [
+                'Kiválasztod a kategóriát, a szintet (szám és nem, fordítás vagy határozott névelő) és azt, hogy hány szóból álljon a kör: 10, 20, 50, 100, 250 vagy 500.',
+                'Válaszolhatsz írásban, automatikus javítással, vagy szóban, majd értékeled a választ: helyes, részben helyes vagy hibás.',
+                'A virtuális tanárnő minden szónál gratulál vagy bátorít; a végén csillagokat, tapasztalati pontokat és a hibák listáját kapod, amelyeket újra gyakorolhatsz.',
+            ],
+            examplesTitle: 'Példák a játékból',
+            linksTitle: 'A teljes szólisták, minden megoldással',
+        },
+        examples: (lang) =>
+            MYSTERY_EXAMPLES.map((item) => ({
+                main: `${item.one} – ${item.two}`,
+                detail: `${GENDER_LABEL[item.g][lang] || GENDER_LABEL[item.g].RO} · ${item.art} · ${item.hu}`,
+            })),
+        links: (lang) =>
+            MYSTERY_CATEGORIES.map((category) => ({
+                to: mysteryListPath(category),
+                label: `${category.emoji} ${category[lang] || category.RO} – ${lang === 'HU' ? '500 főnév' : '500 de substantive'}`,
             })),
     },
 };

@@ -63,7 +63,7 @@ const Header = ({ lang, user }) => {
     ];
 
     return (
-        <header className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-500 ${isScrolled ? 'py-2 sm:py-4' : 'py-4 sm:py-6'
+        <header className={`print:hidden fixed top-0 left-0 right-0 z-[100] transition-all duration-500 ${isScrolled ? 'py-2 sm:py-4' : 'py-4 sm:py-6'
             }`}>
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className={`relative flex items-center justify-between gap-1 px-1.5 sm:px-4 rounded-[1.2rem] sm:rounded-[2rem] transition-all duration-500 ${isScrolled || isMenuOpen

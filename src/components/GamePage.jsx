@@ -56,6 +56,24 @@ export default function GamePage({ gameId, lang = 'RO', children }) {
                         ))}
                     </ul>
 
+                    {guide.links ? (
+                        <>
+                            <h3 className="text-xl font-black text-gray-900 mb-4">{t.linksTitle}</h3>
+                            <ul className="flex flex-wrap gap-2 mb-10">
+                                {guide.links(lang).map((link) => (
+                                    <li key={link.to}>
+                                        <Link
+                                            to={link.to}
+                                            className="inline-flex items-center px-4 py-2 rounded-full bg-violet-50 text-violet-700 border border-violet-100 font-bold text-sm hover:bg-violet-100 transition-colors"
+                                        >
+                                            {link.label}
+                                        </Link>
+                                    </li>
+                                ))}
+                            </ul>
+                        </>
+                    ) : null}
+
                     <Link
                         to="/copii"
                         className="inline-flex items-center gap-2 px-5 py-3 bg-orange-50 text-orange-600 border-2 border-orange-200 rounded-2xl font-black text-sm hover:bg-orange-100 transition-colors"

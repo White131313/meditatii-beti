@@ -9,6 +9,38 @@
 
   --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
   --font-kids: "Nunito", ui-rounded, system-ui, sans-serif;
+  --font-montserrat: "Montserrat", ui-rounded, system-ui, sans-serif;
+
+  /* Jocul „Cuvântul misterios”: pasteluri (mov, roz, mentă, galben, crem). */
+  --color-lila-50: #f7f4ff;
+  --color-lila-100: #efe9ff;
+  --color-lila-200: #ded3ff;
+  --color-lila-300: #c6b4fb;
+  --color-lila-400: #a98cf2;
+  --color-lila-500: #8c6ce0;
+  --color-lila-600: #7453c9;
+  --color-lila-700: #5d40a6;
+  --color-lila-900: #3a2d5c;
+  --color-roz-50: #fff3f7;
+  --color-roz-100: #ffe3ed;
+  --color-roz-200: #ffc8db;
+  --color-roz-300: #f9a6c4;
+  --color-roz-500: #e3679a;
+  --color-roz-600: #c94f82;
+  --color-menta-50: #effbf6;
+  --color-menta-100: #d8f6e9;
+  --color-menta-200: #b2ecd4;
+  --color-menta-300: #84dab7;
+  --color-menta-500: #2fae80;
+  --color-menta-600: #23906a;
+  --color-menta-700: #1c7154;
+  --color-galben-100: #fff5cc;
+  --color-galben-200: #ffe99c;
+  --color-galben-300: #ffd866;
+  --color-galben-500: #f0b323;
+  --color-crem-50: #fffcf6;
+  --color-crem-100: #fdf6ea;
+  --color-crem-200: #f7ead3;
 }
 
 @layer utilities {
@@ -58,4 +90,59 @@
   .animate-bounce-short {
     animation: bounce-short 0.5s ease-in-out;
   }
+
+  /* Cuvântul misterios: profesoara virtuală și recompensele */
+  @keyframes mw-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+  .animate-mw-float { animation: mw-float 3.2s ease-in-out infinite; }
+
+  @keyframes mw-wave {
+    0%, 100% { transform: rotate(0deg); }
+    20% { transform: rotate(-14deg); }
+    40% { transform: rotate(10deg); }
+    60% { transform: rotate(-10deg); }
+    80% { transform: rotate(6deg); }
+  }
+  .animate-mw-wave { animation: mw-wave 1.6s ease-in-out infinite; }
+
+  @keyframes mw-pop {
+    0% { transform: scale(0.85); opacity: 0; }
+    60% { transform: scale(1.06); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  .animate-mw-pop { animation: mw-pop 0.45s cubic-bezier(.2, .9, .3, 1.2) both; }
+
+  @keyframes mw-rise {
+    0% { transform: translateY(0); opacity: 0; }
+    15% { opacity: 1; }
+    100% { transform: translateY(-46px); opacity: 0; }
+  }
+  .animate-mw-rise { animation: mw-rise 1.3s ease-out both; }
+
+  @keyframes mw-twinkle {
+    0%, 100% { transform: scale(0.7) rotate(0deg); opacity: 0.5; }
+    50% { transform: scale(1.1) rotate(20deg); opacity: 1; }
+  }
+  .animate-mw-twinkle { animation: mw-twinkle 1.4s ease-in-out infinite; }
+
+  @keyframes mw-confetti {
+    0% { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 1; }
+    100% { transform: translate3d(var(--mw-drift, 0px), 105vh, 0) rotate(var(--mw-spin, 540deg)); opacity: 0.9; }
+  }
+  .mw-confetti-piece { animation: mw-confetti var(--mw-duration, 3s) cubic-bezier(.25, .6, .4, 1) var(--mw-delay, 0s) both; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-mw-float, .animate-mw-wave, .animate-mw-twinkle { animation: none; }
+    .mw-confetti-piece { display: none; }
+  }
 }
+
+/* Lista de cuvinte se poate tipări fără meniul site-ului. */
+@media print {
+  .no-print { display: none !important; }
+  .print-plain { box-shadow: none !important; border: 0 !important; padding-top: 0 !important; }
+  tr, li { break-inside: avoid; }
+}
+

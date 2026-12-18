@@ -114,5 +114,22 @@ export function buildStructuredData(seo) {
         });
     }
 
+    if (page.game === 'cuvantul-misterios' || page.wordList) {
+        graph.push({
+            '@type': 'LearningResource',
+            '@id': `${seo.canonical}#resource`,
+            name: page[contentLang].title.split(' | ')[0],
+            description: page[contentLang].description,
+            url: seo.canonical,
+            inLanguage,
+            learningResourceType: page.wordList
+                ? contentLang === 'HU' ? 'Szólista' : 'Listă de vocabular'
+                : contentLang === 'HU' ? 'Oktatójáték' : 'Joc educativ',
+            isAccessibleForFree: true,
+            author: { '@type': 'Person', name: AUTHOR },
+            provider: { '@id': `${SITE_URL}/#organization` },
+        });
+    }
+
     return { '@context': 'https://schema.org', '@graph': graph };
 }

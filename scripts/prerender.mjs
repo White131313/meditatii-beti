@@ -25,7 +25,7 @@ const distDir = join(projectRoot, 'dist');
 const ssrDir = join(projectRoot, 'dist-ssr');
 
 const ssr = await import(pathToFileURL(join(ssrDir, 'entry-server.js')).href);
-const { render, resolveSeo, renderHeadHtml, publicPages, localizePath, SITE_URL, lessonTopics, fetchPrerenderData } = ssr;
+const { render, resolveSeo, renderHeadHtml, publicPages, localizePath, SITE_URL, lessonTopics, fetchPrerenderData, mysteryWords } = ssr;
 
 /** '/' → 'index.html', '/hu' → 'hu.html', '/hu/copii/intrusul' → 'hu/copii/intrusul.html'. */
 const fileFor = (pathname) => (pathname === '/' ? 'index.html' : `${pathname.slice(1)}.html`);
@@ -102,11 +102,15 @@ async function main() {
         for (const lang of ['RO', 'HU']) {
             const pathname = localizePath(page.path, lang);
             const seo = resolveSeo(pathname, data);
+            // Listele din „Cuvântul misterios” primesc cuvintele categoriei doar pe pagina lor.
+            const pageData = page.wordList
+                ? { ...data, wordList: { category: page.wordList, words: mysteryWords[page.wordList] } }
+                : data;
             const html = fillTemplate(template, {
                 headHtml: renderHeadHtml(seo),
-                appHtml: render(pathname, data),
+                appHtml: render(pathname, pageData),
                 htmlLang: seo.htmlLang,
-                data,
+                data: pageData,
             });
             await writePage(fileFor(pathname), html);
             written += 1;

@@ -6,6 +6,7 @@
 // Limba face parte din URL: româna la rădăcină (/copii), maghiara sub /hu (/hu/copii).
 
 import { lessonTopics } from '../data/lessonTopics.js';
+import { CATEGORIES as MYSTERY_CATEGORIES, GAME_PATH as MYSTERY_PATH, listPath as mysteryListPath } from './mysteryWord.js';
 
 export const SITE_URL = 'https://vorbim-romaneste.ro';
 export const SITE_NAME = 'Vorbim Românește';
@@ -30,6 +31,14 @@ export const topicPath = (topic) => `${CATEGORY_PATHS[topic.category]}/${topic.s
 
 const INDEX_ROBOTS = 'index, follow, max-image-preview:large, max-snippet:-1';
 const NOINDEX_ROBOTS = 'noindex, follow';
+
+// Pentru titlurile listelor din „Cuvântul misterios”.
+const WORD_LIST_FOR = {
+    copii: { RO: 'pentru copii', HU: 'gyerekeknek' },
+    clasa8: { RO: 'pentru clasa a VIII-a', HU: 'VIII. osztályosoknak' },
+    clasa10: { RO: 'pentru clasa a X-a', HU: 'X. osztályosoknak' },
+    adulti: { RO: 'pentru adulți', HU: 'felnőtteknek' },
+};
 
 // `hu`: 'full'   → există versiune maghiară completă (hreflang ro/hu reciproc);
 //       'chrome' → interfața e în maghiară, dar textul paginii rămâne în română,
@@ -121,12 +130,12 @@ const PAGES = [
         RO: {
             title: 'Jocuri Educative în Limba Română pentru Copii | Vorbim Românește',
             description:
-                'Jocuri interactive pentru învățarea limbii române: construiește propoziții, găsește intrusul, adevărat sau fals, articole și pronunție cu microfon. Create pentru copiii vorbitori de maghiară.',
+                'Jocuri interactive pentru învățarea limbii române: cuvântul misterios, construiește propoziții, găsește intrusul, adevărat sau fals, articole și pronunție cu microfon. Create pentru vorbitorii de maghiară.',
         },
         HU: {
             title: 'Román nyelvű oktatójátékok gyerekeknek | Vorbim Românește',
             description:
-                'Interaktív játékok a román nyelv tanulásához: mondatépítés, keresd a kakukktojást, igaz vagy hamis, névelők és kiejtés mikrofonnal. Magyar anyanyelvű gyerekeknek készült.',
+                'Interaktív játékok a román nyelv tanulásához: a rejtélyes szó, mondatépítés, keresd a kakukktojást, igaz vagy hamis, névelők és kiejtés mikrofonnal. Magyar anyanyelvűeknek készült.',
         },
     },
     {
@@ -209,6 +218,36 @@ const PAGES = [
                 'Ingyenes kiejtési játék: a gyerek románul kimondja a szót, az alkalmazás pedig azonnal jelzi, hogy helyesen mondta-e. Közvetlenül a böngészőben működik.',
         },
     },
+    {
+        path: MYSTERY_PATH,
+        game: 'cuvantul-misterios',
+        hu: 'full',
+        label: { RO: 'Cuvântul misterios', HU: 'A rejtélyes szó' },
+        RO: {
+            title: 'Joc: Cuvântul misterios – gen, plural, articol și traducere | Vorbim Românește',
+            description:
+                'Joc gratuit cu 2.000 de substantive românești pentru copii, elevi de clasa a VIII-a și a X-a și adulți vorbitori de maghiară: un/o, doi/două, gen, articol hotărât și traducere.',
+        },
+        HU: {
+            title: 'Játék: A rejtélyes szó – román főnevek neme, többes száma, névelője | Vorbim Românește',
+            description:
+                'Ingyenes játék 2000 román főnévvel gyerekeknek, VIII. és X. osztályosoknak és felnőtteknek: un/o, doi/două, nem, határozott névelő és fordítás magyarra.',
+        },
+    },
+    ...MYSTERY_CATEGORIES.map((category) => ({
+        path: mysteryListPath(category),
+        wordList: category.id,
+        hu: 'full',
+        label: { RO: `Lista: ${category.RO}`, HU: `Szólista: ${category.HU}` },
+        RO: {
+            title: `500 de substantive ${WORD_LIST_FOR[category.id].RO} – gen, plural, articol | Vorbim Românește`,
+            description: `Lista alfabetică a celor 500 de substantive ${WORD_LIST_FOR[category.id].RO} din jocul Cuvântul misterios: un/o, doi/două, genul, forma cu articol hotărât și traducerea în maghiară.`,
+        },
+        HU: {
+            title: `500 román főnév ${WORD_LIST_FOR[category.id].HU} – nem, többes szám, névelő | Vorbim Românește`,
+            description: `A rejtélyes szó játék 500 főneve ${WORD_LIST_FOR[category.id].HU}, ábécérendben: un/o, doi/două, a szó neme, határozott névelős alakja és magyar fordítása.`,
+        },
+    })),
     {
         path: '/intrebari-frecvente',
         hu: 'full',

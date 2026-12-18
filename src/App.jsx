@@ -12,6 +12,8 @@ import WordDetective from './pages/WordDetective';
 import TrueFalseGame from './pages/TrueFalseGame';
 import ArticleMatchGame from './pages/ArticleMatchGame';
 import VoiceSpeakGame from './pages/VoiceSpeakGame';
+import MysteryWordGame from './pages/MysteryWordGame';
+import MysteryWordList from './pages/MysteryWordList';
 import FAQ from './pages/FAQ';
 import Contact from './pages/Contact';
 import Terms from './pages/Terms';
@@ -29,6 +31,7 @@ import { openCookieSettings } from './lib/analytics';
 import { anpc } from './lib/legalEntity';
 import { supabase } from './lib/supabaseClient';
 import { lessonTopics } from './data/lessonTopics';
+import { CATEGORIES as MYSTERY_CATEGORIES, listPath as mysteryListPath } from './lib/mysteryWord';
 import { CATEGORY_PATHS, categoryPath, topicPath, langFromPath, localizePath } from './lib/seoRoutes';
 import { useInitialData } from './lib/initialData';
 
@@ -299,6 +302,16 @@ function App() {
         <GamePage gameId="articole" lang={lang}><ArticleMatchGame lang={lang} /></GamePage>
       } />
 
+      <Route path="copii/cuvantul-misterios" element={
+        <GamePage gameId="cuvantul-misterios" lang={lang}><MysteryWordGame lang={lang} /></GamePage>
+      } />
+
+      {MYSTERY_CATEGORIES.map((category) => (
+        <Route key={category.id} path={mysteryListPath(category).slice(1)} element={
+          <MysteryWordList key={category.id} categoryId={category.id} lang={lang} />
+        } />
+      ))}
+
       <Route path="intrebari-frecvente" element={
         <FAQ lang={lang} />
       } />
@@ -348,7 +361,7 @@ function App() {
           </Route>
         </Routes>
 
-        <footer id="contact" className="bg-gray-900 text-white pt-24 pb-12 mt-auto rounded-t-[4rem]">
+        <footer id="contact" className="print:hidden bg-gray-900 text-white pt-24 pb-12 mt-auto rounded-t-[4rem]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-y-16 gap-x-8 lg:gap-x-12 mb-20">
               <div className="sm:col-span-2 lg:col-span-2">

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Puzzle, Sparkles, ArrowRight, Search, Lock, Mic } from 'lucide-react';
+import { Puzzle, Sparkles, ArrowRight, Search, Lock, Mic, WandSparkles } from 'lucide-react';
 import { Link } from '../components/LocalizedLink';
 import { localizePath } from '../lib/seoRoutes';
 
@@ -19,6 +19,8 @@ const KidsHub = ({ lang = 'RO', isSubscribed = false }) => {
             game4Desc: "Potrivește cuvântul cu articolul corect!",
             game5Title: "Spune în Română! 🎤",
             game5Desc: "Vezi cuvântul, spune-l cu voce tare!",
+            game6Title: "Cuvântul misterios ✨",
+            game6Desc: "2.000 de cuvinte: un/o, doi/două, genul, traducerea și articolul. Pentru copii, elevi și adulți.",
             play: "Joacă Acum",
             locked: "Joc Premium (Pro)",
             comingSoon: "În curând mai multe jocuri...",
@@ -41,6 +43,8 @@ const KidsHub = ({ lang = 'RO', isSubscribed = false }) => {
             game4Desc: "Válaszd ki a helyes névelőt a szóhoz!",
             game5Title: "Mondd Románul! 🎤",
             game5Desc: "Nézd meg a szót, mondd ki hangosan!",
+            game6Title: "A rejtélyes szó ✨",
+            game6Desc: "2000 szó: un/o, doi/două, a szó neme, fordítása és névelője. Gyerekeknek, diákoknak és felnőtteknek.",
             play: "Játssz most",
             locked: "Prémium Játék (Pro)",
             comingSoon: "Hamarosan még több játék...",
@@ -55,6 +59,16 @@ const KidsHub = ({ lang = 'RO', isSubscribed = false }) => {
     const currentT = t[lang] || t['RO'];
 
     const games = [
+        {
+            id: 'mystery-word',
+            title: currentT.game6Title,
+            description: currentT.game6Desc,
+            icon: WandSparkles,
+            color: 'from-violet-400 to-pink-400',
+            path: '/copii/cuvantul-misterios',
+            available: true,
+            isFree: true
+        },
         {
             id: 'article-match',
             title: currentT.game4Title,
@@ -134,7 +148,7 @@ const KidsHub = ({ lang = 'RO', isSubscribed = false }) => {
                 </div>
 
                 {/* Games Grid - Responsive: 1 col mobile, 2 col tablet, 4 col desktop */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-6 mb-10 sm:mb-12">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-6 mb-10 sm:mb-12">
                     {games.map((game) => {
                         const Icon = game.icon;
                         const hasAccess = game.isFree || isSubscribed;
